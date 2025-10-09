@@ -16,6 +16,7 @@
   * [Full genome (Sf)](https://github.com/AADavin/SimuLyon/wiki/Full-genome-(Sf))
   * [Shifting substitution rate (Ss)](https://github.com/AADavin/ZOMBI/wiki/Shifting-substitution-rate-(Ss))
 * [Sampling species](https://github.com/AADavin/SimuLyon/wiki/Sampling-species)
+* [**Generating Test Suites**](https://github.com/AADavin/ZOMBI/wiki/Generating-test-suites-with-Snakemake)
 * [**Tutorial 1**. Testing Molecular Clock](https://github.com/AADavin/ZOMBI/wiki/Tutorial-%231:-Generating-data-to-test-Molecular-Clocks-inference)
 * [**Tutorial 2**. Realistic families](https://github.com/AADavin/ZOMBI/wiki/Tutorial-%232-Simulating-realistic-families)
 
