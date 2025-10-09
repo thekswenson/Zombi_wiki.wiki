@@ -19,21 +19,30 @@ instructions printed to the terminal.
 ## Accessing our library from a Snakefile
 
 1. Install Zombi in your mamba environment.
-2. Import the library using `from zombi.snakemake.parameters import ZOMBI_EXPORT_SNAKEFILE`
+2. Import the library using `from zombi.snakemake.parameters import ZOMBI_EXPORT_SNAKEFILE`,
+   and then `import ZOMBI_EXPORT_SNAKEFILE`.
+3. Use helper lists like `ZOMBIPARAMDIRS` and `ZOMBIPARAMDIRS_NOREPS`
+   to write rules that depend on the Zombi output files.
 
 
 ## Directory structure of simulated data
 
-Each set of simulated parameter values yields a new zombi project directory.
+Each set of simulated parameter values yields a new zombi project directory,
+with all of files resulting from a normal Zombi run.
 The path to this directory has the following structure (by default):
 
-`simulations/sequences/treeparams-rep{X}/{TREE_PARAMS}/genomeparams-rep{X}/{GENOME_PARAMS}/sequenceparams-rep{X}/{SEQUENCE_PARAMS}`
+`simulations/sequences/treeparams-rep{X}/{TREE_PARAMS}/genomeparams-rep{X}/{GENOME_PARAMS}/sequenceparams-rep{X}/{SEQUENCE_PARAMS}/`
 
 where `X` is the replicate number, and each of `TREE_PARAMS`, `GENOME_PARAMS`,
-and `SEQUENCE_PARAMS` are paths containing a folder for each _non-default_
-simulation parameter.
+and `SEQUENCE_PARAMS` are paths containing a directory for each _non-default_
+simulation parameter.  The parameter will appear as the name in the config
+file along with the value, separated by a `-` dash.
+Therefore, a test suite where none of the default parameters have been set
+appears as
+
+`simulations/sequences/treeparams-rep{X}/genomeparams-rep{X}/sequenceparams-rep{X}/`
 
 > [!NOTE]
 > The order that the directory names appear in these paths is dictated by the
-> default parameter files in the Zombi installation, and so are predictable and
-> stable.
+> default parameter files in the Zombi installation, and so are predictable,
+> stable, and follow the general snakemake paradigm.
