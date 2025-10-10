@@ -31,7 +31,7 @@ from inside the `my_simulation_dir` directory.
 ## Directory structure of simulated data
 
 Each set of simulated parameter values yields a new zombi project directory,
-with all of files resulting from a normal Zombi run.
+with all of the files resulting from a normal Zombi run.
 The path to this directory has the following structure (by default):
 
 `simulations/sequences/treeparams-rep{X}/{TREE_PARAMS}/genomeparams-rep{X}/{GENOME_PARAMS}/sequenceparams-rep{X}/{SEQUENCE_PARAMS}/`
@@ -39,16 +39,16 @@ The path to this directory has the following structure (by default):
 where `X` is the replicate number, and each of `TREE_PARAMS`, `GENOME_PARAMS`,
 and `SEQUENCE_PARAMS` are paths containing a directory for each _non-default_
 simulation parameter.  The parameter will appear as the name in the config
-file along with the value, separated by a `-` dash.
+file along with its value, separated by a `-` dash.
 Therefore, a test suite where none of the default parameters have been changed
-appears as
+would produce a project directory
 
-`simulations/sequences/treeparams-rep{X}/genomeparams-rep{X}/sequenceparams-rep{X}/`.
+`simulations/sequences/treeparams-rep0/genomeparams-rep0/sequenceparams-rep0/`.
 
-If the only non-default parameter was `INITIAL_GENOME_SIZE` set to `20`, then we
+If the parameter `TOTAL_LINEAGES` was set to (non-default) `5`, and `TANDEMDUP` was set to (non-default) `f:0`, then we
 would see
 
-`simulations/sequences/treeparams-rep{X}/genomeparams-rep{X}/INITIAL_GENOME_SIZE-20/sequenceparams-rep{X}/`.
+`simulations/sequences/treeparams-rep0/TOTAL_LINEAGES-5/genomeparams-rep0/TANDEMDUP-f:0/sequenceparams-rep0/`.
 
 
 > [!NOTE]
