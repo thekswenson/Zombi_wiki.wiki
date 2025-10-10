@@ -45,7 +45,7 @@ appears as
 
 `simulations/sequences/treeparams-rep{X}/genomeparams-rep{X}/sequenceparams-rep{X}/`.
 
-If the only non-default parameter was `INITIAL_GENOME_SIZE` set to `5`, then we
+If the only non-default parameter was `INITIAL_GENOME_SIZE` set to `20`, then we
 would see
 
 `simulations/sequences/treeparams-rep{X}/genomeparams-rep{X}/INITIAL_GENOME_SIZE-20/sequenceparams-rep{X}/`.
