@@ -13,14 +13,17 @@ project directory.
 ## Using `zombiSnakemake`
 
 Simply call `zombiSnakemake my_simulation_dir` and follow the simple
-instructions printed to the terminal.
+instructions printed to the terminal: a directory called `my_simulation_dir`
+will be created along with a `my_simulation_dir/Snakefile` and the default
+config and parameter files.  To test your setup simply run `snakemake -c 1`
+from inside the `my_simulation_dir` directory.
 
 
 ## Accessing our library from a Snakefile
 
 1. Install Zombi in your mamba environment.
 2. Import the library using `from zombi.snakemake.parameters import ZOMBI_EXPORT_SNAKEFILE`,
-   and then `import ZOMBI_EXPORT_SNAKEFILE`.
+   and then `include: ZOMBI_EXPORT_SNAKEFILE`.
 3. Use helper lists like `ZOMBIPARAMDIRS` and `ZOMBIPARAMDIRS_NOREPS`
    to write rules that depend on the Zombi output files.
 
@@ -37,12 +40,19 @@ where `X` is the replicate number, and each of `TREE_PARAMS`, `GENOME_PARAMS`,
 and `SEQUENCE_PARAMS` are paths containing a directory for each _non-default_
 simulation parameter.  The parameter will appear as the name in the config
 file along with the value, separated by a `-` dash.
-Therefore, a test suite where none of the default parameters have been set
+Therefore, a test suite where none of the default parameters have been changed
 appears as
 
-`simulations/sequences/treeparams-rep{X}/genomeparams-rep{X}/sequenceparams-rep{X}/`
+`simulations/sequences/treeparams-rep{X}/genomeparams-rep{X}/sequenceparams-rep{X}/`.
+
+If the only non-default parameter was `INITIAL_GENOME_SIZE` set to `5`, then we
+would see
+
+`simulations/sequences/treeparams-rep{X}/genomeparams-rep{X}/INITIAL_GENOME_SIZE-20/sequenceparams-rep{X}/`.
+
 
 > [!NOTE]
-> The order that the directory names appear in these paths is dictated by the
-> default parameter files in the Zombi installation, and so are predictable,
-> stable, and follow the general snakemake paradigm.
+> The order in which the directory names appear in these paths is dictated by
+> the default parameter files in the Zombi installation, and so are predictable,
+> stable, and follow the general snakemake paradigm (i.e. paramaters are
+> stored in path names).
