@@ -97,7 +97,7 @@ So for example, if we go to the file n2_branchevents and we find the event L aff
 
 Please also notice that in the case of events that affect several genes, this will be reflected in the first column (several events taking place at the same unit of time)
   
-`**Profiles**`: (Not output by default) Here there is a file called `Copy_number_profiles.tsv` that contains the node of the species tree in the columns and the gene families in the rows.
+**`G/Profiles`**: (Not output by default) Here there is a file called `Copy_number_profiles.tsv` that contains the node of the species tree in the columns and the gene families in the rows.
  The entries give the number of copies that each gene family has for each node of the species tree.
  
 ## Parameters
