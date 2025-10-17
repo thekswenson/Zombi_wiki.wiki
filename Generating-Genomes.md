@@ -57,7 +57,7 @@ For example, let us say that in the root we have a gene whose identifier is 1. I
 
 ## Output
 
-**Genomes**: A folder with one file per node of the species tree. Each file contains information about the
+**`Genomes`**: A folder with one file per node of the species tree. Each file contains information about the
 genome composition.  
 
 **Gene_families**: A folder with one file per gene family. Each file contains information about the
