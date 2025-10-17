@@ -57,10 +57,10 @@ For example, let us say that in the root we have a gene whose identifier is 1. I
 
 ## Output
 
-**Genomes**: A folder with one file per node of the species tree. Each file contains information about the
+**`G/Genomes`**: A folder with one file per node of the species tree. Each file contains information about the
 genome composition.  
 
-**Gene_families**: A folder with one file per gene family. Each file contains information about the
+**`G/Gene_families`**: A folder with one file per gene family. Each file contains information about the
 events taking place in that gene family. There are 3 fields.  
 
  * **1. Time**: The time at which the event takes place
@@ -74,16 +74,16 @@ events taking place in that gene family. There are 3 fields.
 
 * **L, I, P, O and F**: 2 fields separated by semicolons. First, the species tree branch where the event takes place and second, the identifier of the gene affected
 
-**GeneTrees**: A folder containing the gene trees corresponding to the evolution of the different families and the gene trees pruned so that only surviving genes are represented.
+**`G/Gene_trees`**: A folder containing the gene trees corresponding to the evolution of the different families and the gene trees pruned so that only surviving genes are represented.
  
  There are two types of trees:
  
- * **_completetree.nwk**: A tree showing the complete evolution of that gene family
- * **_prunedtree.nwk**: A tree in which the genes that have not survived until the present time have been removed. **Normally you want to use this tree!**
+ * `_completetree.nwk`: A tree showing the complete evolution of that gene family
+ * `_prunedtree.nwk`: A tree in which the genes that have not survived until the present time have been removed. **Normally you want to use this tree!**
 
 It is also possible to output the reconciled trees in the format [RecPhyloXML](http://phylariane.univ-lyon1.fr/recphyloxml/) 
 
-**EventsPerBranch**: (Not output by default) A folder with one file per branch of the species tree. Each file contains information about the
+**`G/Events_per_branch`**: (Not output by default) A folder with one file per branch of the species tree. Each file contains information about the
 events taking place in that branch. The codes are similar to the previously explained, but not the same. There are two main differences (for the sake of clarity). The first one is that transfers are divided into:
 
 * **LT**: Leaving Transfers. Transfers that leave this branch
@@ -97,7 +97,7 @@ So for example, if we go to the file n2_branchevents and we find the event L aff
 
 Please also notice that in the case of events that affect several genes, this will be reflected in the first column (several events taking place at the same unit of time)
   
-   **Profiles**: (Not output by default) Here there is a file called Profiles.tsv that contains the node of the species tree in the columns and the gene families in the rows.
+`**Profiles**`: (Not output by default) Here there is a file called `Copy_number_profiles.tsv` that contains the node of the species tree in the columns and the gene families in the rows.
  The entries give the number of copies that each gene family has for each node of the species tree.
  
 ## Parameters
