@@ -53,7 +53,7 @@ was set to (non-default) `f:0`, then we would see
 `simulations/sequences/treeparams-T-rep0/TOTAL_LINEAGES-5/genomeparams-G-rep0/TANDEMDUP-f:0/sequenceparams-S-rep0/`.
 
 
-> [!NOTE]
+> [!TIP]
 > The order in which the directory names appear in these paths is dictated by
 > the default parameter files in the Zombi installation, and so are predictable,
 > stable, and follow the general snakemake paradigm (i.e. paramaters are
