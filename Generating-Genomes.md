@@ -10,7 +10,7 @@ To simulate genomes, Zombi starts with an ancestral genome at the origin of time
 A genome is an ordered collection of genes. So if we begin with a genome that has 4 genes, what we see is something like
 
 
-| Position | Gene_family | Orientation | Id |
+| Position | Gene_family | Orientation | ID |
 |----------|-------------|-------------|----|
 | 0        | 1           | +           | 1  |
 | 1        | 2           | -           | 1  |
@@ -21,7 +21,7 @@ The meaning of this is:
 * Position: The position in the genome. **The genome is circular**, so the position 4 is adjacent to the position 3 and 0
 * Gene_family: The identifier of the gene family
 * Orientation: The orientation of that gene in the genome
-* Id: The identifier of the gene.
+* ID: The identifier of the gene (one ID for each node of the gene tree -- see the tip below for details)
 
 Genomes evolve undergoing a series of events:
 
@@ -50,10 +50,15 @@ An example of how genomes evolve can be seen in the next figure:
 
 In this figure, we can see the Initial genome (IG), the Root genome (R), the ancestral genomes (one for each inner node of the Species Tree) and the genomes in the surviving leaves. Different events modify the genome composition. The genes affected are represented next to the letter indicating the event. For example, there is a loss event in the branch leading to n6 affecting the green gene. 
 
-*Some advances details regarding the genes identifiers: You might want to skip this part if you are reading this for the first time*
-
-Events that introduce nodes in the topology of the gene tree (Duplications, Transfers, Losses, Speciations and Extinctions), change the identifier of the gene.
-For example, let us say that in the root we have a gene whose identifier is 1. If the genome where the gene undergoes a speciation, the two branches will inherit two independent genes: one a gene whose identifier is 2 and the other one 3. When a gene has been transferred, it changes the identifier of the gene remaining in the genome and in the recipient genome. This way is easy to track the events that have given rise to different tree topologies. Inversions and transpositions do not introduce changes in the tree topology and for that reason, they do not change the identifier of the affected genes.
+> [!TIP]
+> *Advanced details regarding the genes identifiers: skip this if you are reading for the first time.*
+>
+> Events that introduce nodes in the topology of the gene tree (Duplications, Transfers, Losses, Speciations and Extinctions), change the identifier of the gene.
+> For example, let us say that at the root we have a gene whose identifier is `1`.
+> If the genome undergoes a speciation event, the each branches will inherit a unique copy of the gene from that same gene family: one whose ID is `2` and the other whose ID is `3`.
+> When a gene has been transferred, it changes _both_ the identifier of the gene remaining in the genome and in the recipient genome.
+> This way is easy to track the events that have given rise to different tree topologies.
+> Inversions and transpositions do not introduce changes in the tree topology and for that reason, they do not change the identifier of the affected genes.
 
 ## Output
 
