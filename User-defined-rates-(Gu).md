@@ -14,6 +14,10 @@ The tree files will be created in the folder `ExperimentFolder/CustomRates`. You
 
 `zombi Gu Parameters/GenomeParameters.tsv ExperimentFolder`
 
+
+____________________________________________________________________
+
+
 **`Transfer_rates.tsv`**
 
 The first column corresponds to the donor, the second column corresponds to the recipient, and the third column corresponds to the weight that the connection between the two has. When a transfer event takes place, the donor searches for all the possible candidates and it will transfer a given gene with a probability proportional to the weight of the candidate. This is an easy way to model transfers that are forbidden between some pairs (it suffices to give a weight of 0 to the couple) or highways of transfers
