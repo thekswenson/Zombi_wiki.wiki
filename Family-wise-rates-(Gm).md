@@ -12,7 +12,7 @@ As you can see, it contains 6 genes from 3 different Gene Families. To compute t
 
 If in this example, the origination rate is set to 2, the effective rate to compute the next event would be 25, since Originations use still genome-wise rates.
 
-Think carefully what rates you are using because it can make a big difference from not having enough events or having too many!
+Choose rates with care, as there is a fine line between having not enough events or having too many!
 
 ### Extensions
 
@@ -42,7 +42,7 @@ Remember that these rates are measured in number of events per unit of time per 
 
 The second way is that you provide a file to Zombi such as this [one](https://github.com/AADavin/ZOMBI/blob/master/Tutorials/Tutorial2/ArchaeaRates.tsv).
 
-You need a header and 4 columns containing the gene family name (not use), and Duplication, Loss and Transfer rates. Every time a new family is added to the Genome (even for those gene families in the Initial Genome), the gene family samples a row from this file to determine the rates. 
+You need a header and 4 columns containing the gene family name (not used), and Duplication, Loss and Transfer rates. Every time a new family is added to the Genome (even for those gene families in the Initial Genome), the gene family samples a row from this file to determine the rates. 
 
 Follow Tutorial 2 if you want to understand how to use user-given rates
 
