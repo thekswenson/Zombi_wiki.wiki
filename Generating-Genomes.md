@@ -25,13 +25,13 @@ The meaning of this is:
 
 Genomes evolve undergoing a series of events:
 
-* **D: Tandem Duplications**. A segment of the genome is duplicated. The new copy is inserted next to the old one.
-* **U: Duplications**. A segment of the genome is duplicated. The new copy is inserted anywhere in the genome.
-* **L: Losses**. A segment of the genome is lost.
-* **T: Transfers**. A segment of the genome is transferred to a contemporary species. The segment is inserted in a random position. Transfers can be replacement transfers, where a segment of genes are replaces in the target genome.
-* **P: Transpositions**. A segment of the genome changes its position within the genome.
-* **I: Inversions**. The order of the genes in a segment is inverted, along with their transcriptional directions.
-* **O: Originations**. A new gene family appears, being inserted at a random position.
+* **`D`: Tandem Duplications**. A segment of the genome is duplicated. The new copy is inserted next to the old one.
+* **`U`: Duplications**. A segment of the genome is duplicated. The new copy is inserted anywhere in the genome.
+* **`L`: Losses**. A segment of the genome is lost.
+* **T: Transfers**. A segment of the genome is transferred to a contemporary species. The segment is inserted in a random position. Transfers can be replacement transfers, where a segment of genes are replaces in the target genome. Transfers "leave" from a donor chromosomes, and "arrive" at a receptor chromosome, so are denoted in files as `LT` and `AT`.
+* **`P`: Transpositions**. A segment of the genome changes its position within the genome.
+* **`I`: Inversions**. The order of the genes in a segment is inverted, along with their transcriptional directions.
+* **`O`: Originations**. A new gene family appears, being inserted at a random position.
 
 The rates are **genome-wise**. For instance, a duplication rate of 3 means 3 duplication events per genome per unit of time.
 
@@ -41,8 +41,8 @@ Once that the full evolution of genomes has been simulated, **Zombi** prints als
 
 There are two other events that do not depend intrinsically on genomes but in the species tree that is used to simulate genome evolution
 
-* **S**: **Speciation**. When a genome arrives at a speciation node, the genome is divided and continues to evolve in both descendant branches
-* **E**: **Extinction**. When a genome arrives at an extinction event, the genome stop its evolution
+* **`S`**: **Speciation**. When a genome arrives at a speciation node, the genome is divided and continues to evolve in both descendant branches
+* **`E`**: **Extinction**. When a genome arrives at an extinction event, the genome stop its evolution
 
 An example of how genomes evolve can be seen in the next figure:
 
@@ -107,7 +107,7 @@ Please also notice that in the case of events that affect several genes, this wi
 gene-order events taking place in that branch. There are 4 fields.  
 
 * **1. Time**: The time at which the event takes place
-* **2. Event**: The type of event (D, U, LT, AT, L, I, P, O), where `LT` is a "leaving transfer" in a donor chromosome and `AT` is an "arriving transfer" in the receptor chromosome. `LFER` is always followed by an `AFER`. An arriving transfer is a "replacement transfer" (see REPLACEMENT_TRANSFER) if it is preceded by a loss `L` of those genes, at the same time.
+* **2. Event**: The type of event (D, U, LT, AT, L, I, P, O), where `LT` is a "leaving transfer" in a donor chromosome and `AT` is an "arriving transfer" in the receptor chromosome. `LT` is always followed by an `AT`. An arriving transfer is a "replacement transfer" (see REPLACEMENT_TRANSFER) if it is preceded by a loss `L` of those genes, at the same time.
 * **3. Breakpoints**: The gene-order positions of the indices involved in the event in 0-based indexing. If the genome has genes `+1 +2 +3 +4` and and inversion `I` event happens with breakpoints 1 and 2, then the result is genome `+1 -3 -2 +4`.
 * **4. Chromosome**: The chromosome name where the event occurs.
 
