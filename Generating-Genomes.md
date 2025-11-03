@@ -25,12 +25,13 @@ The meaning of this is:
 
 Genomes evolve undergoing a series of events:
 
-* **D:** **Duplications**. A segment of the genome is duplicated. The new copy is inserted next to the old one
-* **L:** **Losses**. A segment of the genome is lost
-* **T:** **Transfers**. A segment of the genome is transferred to a contemporary species. The segment is inserted in a random position. Transfers can be replacement transfers 
-* **P:** **Transpositions**. A segment of the genome changes its position within the genome
-* **I:** **Inversions**. A segment of the genome inverts its position
-* **O:** **Originations**. A new gene family appears and it is inserted in a random position
+* **D: Tandem Duplications**. A segment of the genome is duplicated. The new copy is inserted next to the old one.
+* **U: Duplications**. A segment of the genome is duplicated. The new copy is inserted anywhere in the genome.
+* **L: Losses**. A segment of the genome is lost.
+* **T: Transfers**. A segment of the genome is transferred to a contemporary species. The segment is inserted in a random position. Transfers can be replacement transfers, where a segment of genes are replaces in the target genome.
+* **P: Transpositions**. A segment of the genome changes its position within the genome.
+* **I: Inversions**. The order of the genes in a segment is inverted, along with their transcriptional directions.
+* **O: Originations**. A new gene family appears, being inserted at a random position.
 
 The rates are **genome-wise**. For instance, a duplication rate of 3 means 3 duplication events per genome per unit of time.
 
@@ -68,7 +69,7 @@ genome composition.
 **`G/Gene_families`**: A folder with one file per gene family. Each file contains information about the
 events taking place in that gene family. There are 3 fields.  
 
- * **1. Time**: The time at which the event takes place
+* **1. Time**: The time at which the event takes place
 *  **2. Event**: The type of event that takes place in a given time (S, E, D, T, L, I, P, O and F. F stands for Final, meaning that the gene arrived *alive* till the end of the run)
 *  **3. Nodes**: Some more information about the kind of event:
 
@@ -101,7 +102,15 @@ GeneFamily_GeneIdentifier
 So for example, if we go to the file n2_branchevents and we find the event L affecting at 4_3, means that the gene whose identifier is 3 belonging to the family 4 was lost in that branch in the time given by the first column
 
 Please also notice that in the case of events that affect several genes, this will be reflected in the first column (several events taking place at the same unit of time)
-  
+
+**`G/Geneorder_events_per_branch`**: (Not output by default) A folder with one file per branch of the species tree. Each file contains information about the
+gene-order events taking place in that branch. There are 4 fields.  
+
+* **1. Time**: The time at which the event takes place
+* **2. Event**: The type of event (D, U, LT, AT, L, I, P, O), where `LT` is a "leaving transfer" in a donor chromosome and `AT` is an "arriving transfer" in the receptor chromosome. `LFER` is always followed by an `AFER`. An arriving transfer is a "replacement transfer" (see REPLACEMENT_TRANSFER) if it is preceded by a loss `L` of those genes, at the same time.
+* **3. Breakpoints**: The gene-order positions of the indices involved in the event in 0-based indexing. If the genome has genes `+1 +2 +3 +4` and and inversion `I` event happens with breakpoints 1 and 2, then the result is genome `+1 -3 -2 +4`.
+* **4. Chromosome**: The chromosome name where the event occurs.
+
 **`G/Profiles`**: (Not output by default) Here there is a file called `Copy_number_profiles.tsv` that contains the node of the species tree in the columns and the gene families in the rows.
  The entries give the number of copies that each gene family has for each node of the species tree.
  
@@ -134,6 +143,10 @@ Number of gene families present in the initial genome
 **MIN_GENOME_SIZE**
 
 The minimal size for a given genome. Smaller genomes will not be affected by losses events
+
+**GENEORDER_EVENTS_PER_BRANCH** 
+
+0 or 1, indicating whether outputting the gene-order Events per branch or not
 
 **EVENTS_PER_BRANCH** 
 
