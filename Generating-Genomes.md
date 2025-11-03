@@ -30,7 +30,7 @@ Genomes evolve undergoing a series of events:
 * **`L`: Losses**. A segment of the genome is lost.
 * **T: Transfers**. A segment of the genome is transferred to a contemporary species. The segment is inserted in a random position. Transfers can be replacement transfers, where a segment of genes are replaces in the target genome. Transfers "leave" from a donor chromosomes, and "arrive" at a receptor chromosome, so are denoted in files as `LT` and `AT`.
 * **`P`: Transpositions**. A segment of the genome changes its position within the genome.
-* **`I`: Inversions**. The order of the genes in a segment is inverted, along with their transcriptional directions.
+* **`I`: Inversions**. The order of the genes in a segment is inverted, along with their transcriptional orientations.
 * **`O`: Originations**. A new gene family appears, being inserted at a random position.
 
 The rates are **genome-wise**. For instance, a duplication rate of 3 means 3 duplication events per genome per unit of time.
