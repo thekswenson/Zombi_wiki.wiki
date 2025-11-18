@@ -23,22 +23,25 @@ from inside the `my_simulation_dir` directory.
 ## Accessing our library from a Snakefile
 
 1. Install Zombi in your mamba environment.
-2. Import the library using `from zombi.snakemake.parameters import ZOMBI_EXPORT_SNAKEFILE`,
-   and then `include: ZOMBI_EXPORT_SNAKEFILE`.
+2. Import the library adding these lines to your Snakefile:
+   ```
+   from zombi.snakemake.parameters import ZOMBI_EXPORT_SNAKEFILE
+   include: ZOMBI_EXPORT_SNAKEFILE
+   ```
 3. Use helper lists like `ZOMBIPARAMDIRS` and `ZOMBIPARAMDIRS_NOREPS`
    to write rules that depend on the Zombi output files.
 
 
 ## Directory structure of simulated data
 
-Each set of simulated parameter values yields a new zombi project directory,
-with all of the files resulting from a normal Zombi run.
+Each set of simulated parameter values yields a new Zombi project directory,
+containing all of the files resulting from a normal Zombi run.
 The path to this directory has the following structure (by default):
 
-`simulations/sequences/treeparams-{TMODE}-rep{X}/{TREE_PARAMS}/genomeparams-{GMODE}-rep{X}/{GENOME_PARAMS}/sequenceparams-{SMODE}-rep{X}/{SEQUENCE_PARAMS}/`
+`simulations/sequences/treeparams-{TMODE}-rep{X}/{TREE_PARAMS}/genomeparams-{GMODE}-rep{Y}/{GENOME_PARAMS}/sequenceparams-{SMODE}-rep{Z}/{SEQUENCE_PARAMS}/`
 
-where `X` is the replicate number, and each of TMODE, GMODE, and SMODE are the
-mode under which each command was run (e.g. GMODE is one of {G, Gu, Gf, Gm}).
+where `X`, `Y`, and `Z` are replicate numbers, and each of TMODE, GMODE, and SMODE are the
+modes under which each command was run (e.g. GMODE is one of {G, Gu, Gf, Gm}).
 Each of `TREE_PARAMS`, `GENOME_PARAMS`, and `SEQUENCE_PARAMS` are paths
 containing a directory for each _non-default_ simulation parameter.  The
 parameter will appear as the name in the config file along with its value,
@@ -47,14 +50,14 @@ parameters have been changed would produce a project directory
 
 `simulations/sequences/treeparams-T-rep0/genomeparams-G-rep0/sequenceparams-S-rep0/`.
 
-If the parameter `TOTAL_LINEAGES` was set to (non-default) `5`, and `TANDEMDUP`
+If, for example, the parameter `TOTAL_LINEAGES` was set to (non-default) `5`, and `TANDEMDUP`
 was set to (non-default) `f:0`, then we would see
 
 `simulations/sequences/treeparams-T-rep0/TOTAL_LINEAGES-5/genomeparams-G-rep0/TANDEMDUP-f:0/sequenceparams-S-rep0/`.
 
 
 > [!TIP]
-> The order in which the directory names appear in these paths is dictated by
-> the default parameter files in the Zombi installation, and so are predictable,
-> stable, and follow the general snakemake paradigm (i.e. paramaters are
+> The order in which the directory names appear in these paths is the same as
+> in the default parameter files of the Zombi installation, and so are predictable,
+> stable, and follow the general snakemake paradigm (i.e. parameters are
 > stored in path names).
