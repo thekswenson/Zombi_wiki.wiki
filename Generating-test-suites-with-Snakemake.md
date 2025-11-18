@@ -1,7 +1,7 @@
 ## Overview
 
-One may want to test their method on datasets generated over a varyable set of
-parameters.  Our [Snakemake](https://snakemake.github.io/) library provides the
+Here we present a way generate trees over a varying set of parameters.
+Our [Snakemake](https://snakemake.github.io/) library provides the
 functionality to generate several projects, each one having simulated data for
 a single combination of parameters.  There are two ways to use our library:
 
