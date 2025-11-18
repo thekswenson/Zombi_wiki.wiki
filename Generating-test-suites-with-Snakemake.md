@@ -8,7 +8,7 @@ a single combination of parameters.  There are two ways to use our library:
 1. Use the `zombiSnakemake` command to generate a suite of test datasets in
    your project directory.
 
-2. Use our library in your Snakefile.
+2. Import our library in your Snakefile.
 
 
 ## Using `zombiSnakemake`
