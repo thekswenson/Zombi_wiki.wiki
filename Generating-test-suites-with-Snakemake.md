@@ -1,6 +1,6 @@
 ## Overview
 
-Here we present a way generate trees over a varying set of parameters.
+Here we present a way to generate trees over a varying set of parameters.
 Our [Snakemake](https://snakemake.github.io/) library provides the
 functionality to generate several projects, each one having simulated data for
 a single combination of parameters.  There are two ways to use our library:
